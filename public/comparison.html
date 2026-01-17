@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semiconductor Comparison</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- 🔝 HEADER -->
+  <header class="site-header">
+    <div class="logo">⚡ SemiCompare</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="comparison.html" class="active">Comparison</a>
+    </nav>
+  </header>
+
+  <!-- ⭐ PAGE LAYOUT WITH LEFT/RIGHT ADS -->
+  <div class="page-layout">
+
+    <!-- 📢 LEFT AD -->
+    <aside class="ad-section left-ad">
+      <div class="ad-box">
+        <p>Advertisement</p>
+      </div>
+    </aside>
+
+    <!-- ⭐ MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="app-container">
+
+        <h1 class="title">Semiconductor Comparison</h1>
+
+        <!-- Voltage Select -->
+        <div class="voltage-section">
+          <label for="voltageSelect" class="label">Choose a voltage class:</label>
+          <select id="voltageSelect">
+            <option value="" selected>-- Select Voltage Class --</option>
+            <option value="650">650 V</option>
+            <option value="1200">1200 V</option>
+            <option value="1700">1700 V</option>
+          </select>
+        </div>
+
+        <!-- Main Section -->
+        <div id="mainSection" class="hidden">
+
+          <div class="top-actions">
+            <button id="chooseActionBtn">➕ Add Product</button>
+            <button id="compareBtn">⚖️ Compare</button>
+            <button id="addBtn">➕ Add Selector</button>
+
+            <div id="selectorCounter"
+              style="align-self:center; color:#ddd; font-size:14px; margin-left:8px;">
+              0 / 4 selected
+            </div>
+          </div>
+
+          <!-- Selectors -->
+          <div id="selectors" class="selectors"></div>
+
+          <!-- Comparison Table -->
+          <div id="tableWrap" class="table-wrap"></div>
+
+          <!-- Charts -->
+          <div class="charts-section">
+  <h2>Comparison Charts</h2>
+
+  <div class="charts-grid">
+
+    <div class="chart-card">
+      <h3>Vf & VCE(sat)</h3>
+      <canvas id="chart_group1"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Eon / Eoff / Err</h3>
+      <canvas id="chart_group2"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Thermal Resistance</h3>
+      <canvas id="chart_group3"></canvas>
+    </div>
+
+  </div>
+</div>
+
+
+          <!-- Modal -->
+          <div id="choiceModal" class="modal hidden">
+            <div class="modal-content">
+              <h2>Select Product Entry Method</h2>
+
+              <div class="modal-buttons">
+                <button id="chooseUpload">📤 Upload File</button>
+                <button id="chooseManual">✍️ Manual Entry</button>
+              </div>
+
+              <button id="closeModal" class="closeBtn">Close</button>
+            </div>
+          </div>
+
+          <!-- Upload Panel -->
+          <div id="upload-panel" class="panel hidden">
+            <h3>Upload a PDF or Excel File</h3>
+            <input type="file" id="fileUpload" />
+            <button id="uploadBtn">Upload</button>
+            <p id="uploadStatus"></p>
+          </div>
+
+          <!-- Manual Entry Form -->
+          <form id="manualEntryForm" class="panel hidden">
+            <!-- (ALL FIELDS PRESERVED EXACTLY) -->
+            <h3>Manual Product Entry</h3>
+            <input type="text" name="product_code" placeholder="Product Code" required />
+            <input type="text" name="manufacturer" placeholder="Manufacturer" required />
+
+            <input type="number" name="vces_v" placeholder="VCES (V)" />
+            <input type="number" name="ic_dc_a" placeholder="IC (A)" />
+            <input type="number" name="icrm_a" placeholder="ICRM (A)" />
+
+            <input type="number" name="pkg_mm" placeholder="PKG (mm)" />
+            <input type="number" name="vcesat_typ_v" placeholder="VCE(sat) (V)" />
+
+            <input type="number" name="vf_v" placeholder="Vf (V)" />
+            <input type="number" name="err_mj" placeholder="Err (mJ)" />
+            <input type="number" name="eon_mj" placeholder="Eon (mJ)" />
+            <input type="number" name="eoff_mj" placeholder="Eoff (mJ)" />
+
+            <input type="number" name="d_rth_jc_kw" placeholder="Rth (K/W) (D)" />
+            <input type="number" name="t_rth_jc_kw" placeholder="Rth (K/W) (T)" />
+
+            <input type="number" name="weight_g" placeholder="Weight (g)" />
+
+            <button type="submit">Add Product</button>
+          </form>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- 📢 RIGHT AD -->
+<aside class="ad-section right-ad">
+  <div class="ad-box">
+    <img 
+      src="https://www.mitsubishielectric.com/semiconductors/powerdevices/drawings/hv/LV100.jpg" 
+      alt="LV100 Module" 
+      class="ad-img"
+    />
+  </div>
+</aside>
+
+  </div>
+
+  <!-- 🔚 FOOTER -->
+  <footer class="site-footer">
+    <p>&copy; 2025 SemiCompare</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

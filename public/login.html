@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SemiCompare</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', Arial;
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; margin: 0;
+    }
+    .box {
+      width: 380px; background: #111;
+      padding: 35px; border-radius: 12px;
+      border: 1px solid #333;
+    }
+    input, select {
+      width: 100%; padding: 10px; margin: 8px 0;
+      background: #000; color: #fff;
+      border-radius: 8px; border: 1px solid #444;
+    }
+    button {
+      width: 100%; padding: 10px;
+      background: #fff; color: #000;
+      border-radius: 8px; border: none;
+      margin-top: 10px; font-weight: bold;
+      cursor: pointer;
+    }
+    .toggle { cursor: pointer; color: #aaa; text-align: center; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2 id="title">Login</h2>
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <input type="email" id="loginEmail" placeholder="Email" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" style="display:none;">
+    <input type="text" id="name" placeholder="Full Name" />
+    <input type="email" id="email" placeholder="Email" />
+
+    <select id="region">
+      <option value="+91">+91 India</option>
+      <option value="+1">+1 USA</option>
+      <option value="+44">+44 UK</option>
+    </select>
+
+    <input type="text" id="phone" placeholder="Phone Number" />
+    <input type="text" id="company" placeholder="Company Name" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <button id="signupBtn">Sign Up</button>
+  </div>
+
+  <p class="toggle" id="toggleLink">Create an account</p>
+</div>
+
+<script>
+  let signupMode = false;
+
+  const toggle = document.getElementById("toggleLink");
+  const loginBox = document.getElementById("loginBox");
+  const signupBox = document.getElementById("signupBox");
+  const title = document.getElementById("title");
+
+  toggle.onclick = () => {
+    signupMode = !signupMode;
+    if (signupMode) {
+      loginBox.style.display = "none";
+      signupBox.style.display = "block";
+      title.textContent = "Sign Up";
+      toggle.textContent = "Already have an account?";
+    } else {
+      loginBox.style.display = "block";
+      signupBox.style.display = "none";
+      title.textContent = "Login";
+      toggle.textContent = "Create an account";
+    }
+  };
+
+  // LOGIN -------------------------------------------------
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = loginEmail.value.trim();
+    const password = loginPassword.value.trim();
+
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    if (data.success) window.location.href = "index.html";
+    else alert(data.error);
+  };
+
+  // SIGNUP -------------------------------------------------
+  document.getElementById("signupBtn").onclick = async () => {
+    const payload = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      region: document.getElementById("region").value,
+      phone: document.getElementById("phone").value.trim(),
+      company: document.getElementById("company").value.trim(),
+      password: document.getElementById("password").value.trim()
+    };
+
+    const res = await fetch("/api/signup-full", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      alert("Signup successful! Login now.");
+      toggle.onclick(); // switch back to login mode
+    } else {
+      alert(data.error);
+    }
+  };
+</script>
+
+</body>
+</html>
